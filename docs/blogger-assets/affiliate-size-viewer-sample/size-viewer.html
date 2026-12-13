@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大きさ3D</title><style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f7fafb;color:#1f2d33;font:14px/1.5 'Noto Sans JP','Noto Sans CJK JP',sans-serif}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;flex-wrap:wrap}
+.bar p{margin:0;font-size:12px;color:#5a6a70;flex:1 1 220px}
+.bar button{border:1px solid #087e98;background:#fff;color:#104b65;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
+.bar button:focus-visible{outline:2px solid #104b65;outline-offset:2px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center}
+.cell{margin:0;flex:1 1 300px;max-width:100%;text-align:center}
+.stage{height:280px;perspective:900px;display:flex;align-items:center;justify-content:center;
+  touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.world{position:relative;width:0;height:0;transform-style:preserve-3d;
+  transform:translateX(var(--shift)) rotateX(var(--rx,-22deg)) rotateY(var(--ry,-35deg))}
+.face{position:absolute;left:0;top:0;border:1.5px solid #087e98;background:rgba(8,126,152,.16)}
+.face.t{background:rgba(8,126,152,.30)}.face.f{background:rgba(8,126,152,.22)}
+.a4{position:absolute;left:0;top:0;border:1.5px solid #8a9aa1;background:rgba(255,255,255,.85)}
+figcaption{padding:0 10px 12px;font-size:13px}figcaption span{color:#4f6470}
+@media (prefers-reduced-motion:reduce){.world{transition:none}}
+</style></head><body><div class="bar"><p>ドラッグ（スマホは横になぞる）で回せます。商品ページ記載の外形寸法を同じ縮尺の箱で表した図で、箱の形は実物と異なります。A4用紙は大きさを比べる目安です。</p><span><button type="button" data-v="-22,-35">斜め</button> <button type="button" data-v="0,0">正面</button> <button type="button" data-v="0,-90">横</button> <button type="button" data-v="-90,0">真上</button></span></div><div class="grid"><figure class="cell"><div class="stage"><div class="world" style="--shift:40.5px"><div class="face f" style="width:137.5px;height:116.3px;margin:-58.15px 0 0 -68.75px;transform:translateZ(26.85px)"></div><div class="face k" style="width:137.5px;height:116.3px;margin:-58.15px 0 0 -68.75px;transform:rotateY(180deg) translateZ(26.85px)"></div><div class="face r" style="width:53.7px;height:116.3px;margin:-58.15px 0 0 -26.85px;transform:rotateY(90deg) translateZ(68.75px)"></div><div class="face l" style="width:53.7px;height:116.3px;margin:-58.15px 0 0 -26.85px;transform:rotateY(-90deg) translateZ(68.75px)"></div><div class="face t" style="width:137.5px;height:53.7px;margin:-26.85px 0 0 -68.75px;transform:rotateX(90deg) translateZ(58.15px)"></div><div class="face b" style="width:137.5px;height:53.7px;margin:-26.85px 0 0 -68.75px;transform:rotateX(-90deg) translateZ(58.15px)"></div><div class="a4" style="width:53.5px;height:75.6px;margin:-37.8px 0 0 -26.75px;transform:translateX(-123.0px) rotateX(-90deg) translateZ(58.65px)"></div></div></div><figcaption><b>サンプル商品A</b><br><span>幅 54 × 奥行き 21.1 × 高さ 45.7 cm</span></figcaption></figure><figure class="cell"><div class="stage"><div class="world" style="--shift:34.4px"><div class="face f" style="width:76.4px;height:30.5px;margin:-15.25px 0 0 -38.2px;transform:translateZ(38.2px)"></div><div class="face k" style="width:76.4px;height:30.5px;margin:-15.25px 0 0 -38.2px;transform:rotateY(180deg) translateZ(38.2px)"></div><div class="face r" style="width:76.4px;height:30.5px;margin:-15.25px 0 0 -38.2px;transform:rotateY(90deg) translateZ(38.2px)"></div><div class="face l" style="width:76.4px;height:30.5px;margin:-15.25px 0 0 -38.2px;transform:rotateY(-90deg) translateZ(38.2px)"></div><div class="face t" style="width:76.4px;height:76.4px;margin:-38.2px 0 0 -38.2px;transform:rotateX(90deg) translateZ(15.25px)"></div><div class="face b" style="width:76.4px;height:76.4px;margin:-38.2px 0 0 -38.2px;transform:rotateX(-90deg) translateZ(15.25px)"></div><div class="a4" style="width:53.5px;height:75.6px;margin:-37.8px 0 0 -26.75px;transform:translateX(-80.2px) rotateX(-90deg) translateZ(15.75px)"></div></div></div><figcaption><b>サンプル商品B</b><br><span>幅 30 × 奥行き 30 × 高さ 12 cm</span></figcaption></figure></div><p style="text-align:center;font-size:12px;color:#5a6a70;margin:0 0 10px">Amazon商品ページの寸法表記より</p><script>
+(function(){
+  var rx=-22,ry=-35,down=null;
+  var worlds=[].slice.call(document.querySelectorAll('.world'));
+  function apply(){worlds.forEach(function(w){w.style.setProperty('--rx',rx+'deg');w.style.setProperty('--ry',ry+'deg');});}
+  function view(a,b){rx=a;ry=b;apply();}
+  [].slice.call(document.querySelectorAll('.stage')).forEach(function(s){
+    s.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY,ry:ry,rx:rx};s.classList.add('drag');
+      try{s.setPointerCapture(e.pointerId);}catch(_){}});
+    s.addEventListener('pointermove',function(e){if(!down)return;
+      ry=down.ry+(e.clientX-down.x)*0.6;
+      if(e.pointerType==='mouse'){rx=Math.max(-90,Math.min(10,down.rx-(e.clientY-down.y)*0.4));}
+      apply();});
+    function up(){down=null;s.classList.remove('drag');}
+    s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
+  });
+  [].slice.call(document.querySelectorAll('button[data-v]')).forEach(function(b){
+    b.addEventListener('click',function(){var v=b.getAttribute('data-v').split(',');view(+v[0],+v[1]);});});
+  apply();
+})();
+</script></body></html>
